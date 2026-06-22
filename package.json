@@ -1,0 +1,11 @@
+{
+  "name": "microstock-metadata-generator",
+  "private": true,
+  "scripts": {
+    "build": "npx esbuild js/app.js --bundle --format=iife --outfile=js/app.bundle.js",
+    "watch": "npx esbuild js/app.js --bundle --format=iife --outfile=js/app.bundle.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

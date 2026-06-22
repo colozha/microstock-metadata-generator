@@ -1,0 +1,298 @@
+.builder-content {
+  --background: var(--ion-color-step-50, #f9fafb);
+  background: var(--ion-color-step-50, #f9fafb);
+}
+
+body.dark .builder-content {
+  --background: var(--ion-background-color, #121212);
+  background: var(--ion-background-color, #121212);
+}
+
+.builder-container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+.builder-header-title {
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--ion-text-color, #000000);
+}
+
+body.dark .builder-header-title {
+  color: var(--ion-text-color, #ffffff);
+}
+
+/* Segments */
+.ion-segment {
+  display: flex;
+  background: var(--ion-color-step-100, #e9ecef);
+  border-radius: 0;
+  padding: 4px;
+  margin-bottom: 24px;
+  gap: 4px;
+}
+
+body.dark .ion-segment {
+  background: var(--ion-color-step-150, #2a2a2a);
+}
+
+.ion-segment-button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-family: var(--ion-font-family);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--ion-color-medium, #666666);
+  border-radius: 0;
+  min-height: 40px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ion-segment-button.segment-checked {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast, #ffffff);
+}
+
+body.dark .ion-segment-button.segment-checked {
+  color: #000000;
+}
+
+/* Accordion (details/summary recreation) */
+.ion-accordion-group {
+  border: 1px solid var(--ion-color-step-100, #eaeaea);
+  margin-top: 4px;
+}
+
+body.dark .ion-accordion-group {
+  border-color: var(--ion-color-step-150, #2a2a2a);
+  background: transparent;
+}
+
+.ion-accordion summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ion-text-color);
+  list-style: none;
+  position: relative;
+}
+
+.ion-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.ion-accordion summary::after {
+  content: "▸";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+  color: var(--ion-color-medium);
+}
+
+.ion-accordion[open] summary::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.accordion-content-padding {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Prompt Preview Modal */
+.prompt-preview-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 16px;
+}
+
+.prompt-preview-modal {
+  width: 600px;
+  max-width: 100%;
+  height: 70vh;
+  max-height: 800px;
+  border-radius: 0;
+  background: var(--ion-background-color, #ffffff);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+body.dark .prompt-preview-modal {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.prompt-preview-container {
+  background: var(--ion-color-step-50, #f4f5f8);
+  border: 1px solid var(--ion-color-step-100, #e0e0e0);
+  border-radius: 0;
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+body.dark .prompt-preview-container {
+  background: var(--ion-color-step-150, #2a2a2a);
+  border-color: var(--ion-color-step-200, #3a3a3a);
+}
+
+.prompt-preview-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.prompt-preview-content {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ion-text-color);
+  white-space: pre-wrap;
+  font-family: var(--ion-font-family, inherit);
+  padding-right: 8px;
+}
+
+.prompt-preview-content::-webkit-scrollbar {
+  width: 6px;
+}
+.prompt-preview-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.prompt-preview-content::-webkit-scrollbar-thumb {
+  background-color: var(--ion-color-step-200, #cccccc);
+  border-radius: 10px;
+}
+body.dark .prompt-preview-content::-webkit-scrollbar-thumb {
+  background-color: var(--ion-color-step-300, #555555);
+}
+.prompt-preview-content::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ion-color-step-300, #999999);
+}
+body.dark .prompt-preview-content::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ion-color-step-400, #777777);
+}
+
+/* Custom Dropdown Field */
+.custom-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  color: var(--ion-color-medium, #666);
+  font-weight: 500;
+}
+
+.field-label .required {
+  color: #eb445a;
+}
+
+.field-input-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.field-select {
+  flex: 1;
+  background: var(--ion-background-color, #ffffff);
+  border: 1px solid var(--ion-color-step-100, #cccccc);
+  border-radius: 0;
+  padding: 8px 12px;
+  min-height: 44px;
+  color: var(--ion-text-color);
+  cursor: pointer;
+}
+
+body.dark .field-select {
+  background: var(--ion-color-step-150, #2a2a2a);
+  border-color: var(--ion-color-step-200, #3a3a3a);
+}
+
+/* Flat Popover (dropdown panel) */
+.flat-popover {
+  position: absolute;
+  background: var(--ion-background-color, #ffffff);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  z-index: 100;
+  min-width: 200px;
+  border: 1px solid var(--ion-color-step-100, #eaeaea);
+}
+
+body.dark .flat-popover {
+  background: var(--ion-color-step-150, #2a2a2a);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.flat-popover-item {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  color: var(--ion-text-color);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  border-bottom: 1px solid var(--ion-color-step-100, #f0f0f0);
+}
+
+.flat-popover-item:last-child {
+  border-bottom: none;
+}
+
+body.dark .flat-popover-item {
+  border-bottom-color: var(--ion-color-step-200, #3a3a3a);
+}
+
+.flat-popover-item:hover {
+  background: var(--ion-color-step-50, #f9fafb);
+}
+
+body.dark .flat-popover-item:hover {
+  background: var(--ion-color-step-200, #3a3a3a);
+}
+
+.flat-popover-item.selected {
+  background: var(--ion-color-step-100, #eaeaea);
+  font-weight: 600;
+}
+
+body.dark .flat-popover-item.selected {
+  background: var(--ion-color-step-250, #4a4a4a);
+  color: #ffffff;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

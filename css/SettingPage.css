@@ -1,0 +1,105 @@
+.setting-content {
+  --background: var(--ion-color-step-50, #f9fafb);
+  background: var(--ion-color-step-50, #f9fafb);
+}
+
+body.dark .setting-content {
+  --background: var(--ion-background-color, #121212);
+  background: var(--ion-background-color, #121212);
+}
+
+.setting-container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+.setting-header-title {
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--ion-text-color, #000000);
+}
+
+body.dark .setting-header-title {
+  color: var(--ion-text-color, #ffffff);
+}
+
+.setting-container .stack-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setting-container .small-note {
+  font-size: 0.85rem;
+  color: var(--ion-color-medium, #92949c);
+  margin-top: 16px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* Provider select dropdown */
+.ion-select {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ion-select-label {
+  font-weight: 600;
+  color: var(--ion-text-color, #222222);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.ion-select-native {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: var(--ion-font-family);
+  background: var(--ion-background-color, #ffffff);
+  border: 1px solid var(--ion-color-step-150, #e0e0e0);
+  color: var(--ion-text-color, #000000);
+  cursor: pointer;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+}
+
+body.dark .ion-select-native {
+  background: var(--ion-color-step-150, #2a2a2a);
+  border-color: var(--ion-color-step-200, #3a3a3a);
+  color: #f8fafc;
+}
+
+/* API key field with show/hide toggle */
+.api-key-wrapper {
+  position: relative;
+}
+
+.api-key-wrapper .toggle-key-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  z-index: 2;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
